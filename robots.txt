@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://screensmith.com.au/sitemap.xml

@@ -13,3 +13,8 @@
   Cache-Control: public, max-age=31536000, immutable
 /builder/three.min.js
   Cache-Control: public, max-age=31536000, immutable
+/form-config.js
+  Cache-Control: no-cache
+/sketch.html
+  X-Robots-Tag: noindex, nofollow
+  Referrer-Policy: no-referrer

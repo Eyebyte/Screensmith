@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Client sketch | Screensmith</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#F5F6F7">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/jbmono-400.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/jbmono-500.woff2) format('woff2')}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:#F5F6F7;color:#0A0C0F;font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(16px,3vw,36px) clamp(14px,3vw,32px) 48px}
+.top{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit}
+.tile{width:52px;height:52px;border-radius:14px;overflow:hidden;flex:none;background:#EDF1F5;box-shadow:0 0 0 1px rgba(10,12,15,.08),0 6px 16px rgba(10,12,15,.1)}
+.tile img{display:block;width:100%;height:100%;object-fit:cover}
+.word{font-size:20px;font-weight:800;letter-spacing:-.03em}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;margin:clamp(22px,4vw,40px) 0 18px}
+.eye{margin:0;font-size:12px;letter-spacing:.06em;color:#5E6873;text-transform:uppercase}
+h1{margin:6px 0 0;font-size:clamp(28px,4.4vw,44px);line-height:1.05;letter-spacing:-.035em;font-weight:800}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border-radius:13px;font:700 15px/1 'Manrope',system-ui,sans-serif;letter-spacing:-.01em;cursor:pointer;text-decoration:none;white-space:nowrap}
+.b1{background:#0A0C0F;color:#FFFFFF;border:0;box-shadow:0 10px 24px rgba(10,12,15,.18)}
+.b2{background:#FFFFFF;color:#0A0C0F;border:1px solid #D9DEE3}
+.b svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card{background:#FFFFFF;border:1px solid #E2E6EA;border-radius:clamp(16px,2.4vw,28px);padding:clamp(8px,1.4vw,16px);box-shadow:0 18px 50px rgba(10,12,15,.06)}
+canvas{display:block;width:100%;height:auto;aspect-ratio:5/3;border-radius:clamp(10px,1.6vw,18px)}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:12px;background:#FFFFFF;border:1px solid #E2E6EA;font-size:14px;line-height:1.35}
+.chip b{font-weight:700}
+.chip.dark{background:#0A0C0F;border-color:#0A0C0F;color:#E8ECF0}
+.chip .k{font-size:11px;color:#8A95A1;letter-spacing:.04em;text-transform:uppercase}
+.chip.dark .k{color:#A3ADB8}
+.note{margin:22px 0 0;font-size:13px;line-height:1.5;color:#5E6873;max-width:70ch}
+.err{display:none;margin:28px 0 0;padding:22px 24px;background:#FFFFFF;border:1px solid #F0C9BF;border-radius:20px;font-size:16px;line-height:1.5;color:#3A424B;max-width:62ch}
+.err b{display:block;margin-bottom:6px;color:#A5361B;font-size:17px}
+body.bad .err{display:block}
+body.bad .ok{display:none}
+@media print{body{background:#FFFFFF}.btns,.note{display:none}.card{box-shadow:none;border-color:#D6DCE2}.wrap{padding:0}}
+@media(max-width:560px){.btns{width:100%}.btns .b{flex:1 1 0;padding:0 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="top" href="/" aria-label="Screensmith home"><span class="tile"><img src="/img/logo-128.webp?v=0b523dfd" width="128" height="128" alt=""></span><span class="word">Screensmith</span></a>
+<div class="ok">
+<div class="head">
+<div><p class="eye mono" id="ref">Client sketch</p><h1>The client's sketch</h1></div>
+<div class="btns">
+<button class="b b1" type="button" id="dl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 V15 M7 10 L12 15 L17 10 M5 20 H19"></path></svg>Download PNG</button>
+<button class="b b2" type="button" id="pr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9 V3 H17 V9 M7 17 H4 V9 H20 V17 H17 M7 14 H17 V21 H7 Z"></path></svg>Print</button>
+</div>
+</div>
+<div class="card"><canvas id="cv" width="3000" height="1800" role="img" aria-label="The client's sketch"></canvas></div>
+<div class="meta" id="meta"></div>
+<p class="note">Drawn on the enquiry form at screensmith.com.au. The whole drawing is in the link itself, so nothing is stored online, and the link works for as long as you keep the email.</p>
+</div>
+<div class="err" id="err" role="alert"><b>This sketch didn't open.</b><span id="why">Open the link straight from the enquiry email.</span></div>
+</div>
+<script>
+(function () {
+  var SHAPES = ['flat', 'gentle curve', 'outside corner', 'S-wave'];
+  // a different link pasted into the same tab opens fresh
+  window.addEventListener('hashchange', function () { location.reload(); });
+  var bad = function (msg) { document.getElementById('why').textContent = msg; document.body.className = 'bad'; };
+  var hash = String(location.hash || '').replace(/^#/, '');
+  try { hash = decodeURIComponent(hash); } catch (e) {}
+  hash = hash.replace(/\s+/g, '');
+  var dot = hash.indexOf('.');
+  var ref = dot > 0 ? hash.slice(0, dot) : '';
+  var code = dot > 0 ? hash.slice(dot + 1) : '';
+  if (!/^SS-\d{6}-[A-Z]$/.test(ref) || !/^[zr][A-Za-z0-9_-]+$/.test(code)) {
+    bad(hash ? 'The link looks cut short. Copy the whole link from the email (it is long) and paste it into the address bar.' : 'This link has no sketch in it. Open the link straight from the enquiry email.');
+    return;
+  }
+  var ub64 = function (t) {
+    t = t.replace(/-/g, '+').replace(/_/g, '/');
+    while (t.length % 4) t += '=';
+    var b = atob(t), u = new Uint8Array(b.length);
+    for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+    return u;
+  };
+  var unzip = function (u8) {
+    if (typeof DecompressionStream !== 'function') return Promise.reject(new Error('old'));
+    var z = new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    return new Response(z).arrayBuffer().then(function (x) { return new Uint8Array(x); });
+  };
+  var parse = function (u8) {
+    var i = 0;
+    var byte = function () { if (i >= u8.length) throw new Error('short'); return u8[i++]; };
+    var vu = function () { var n = 0, m = 1, c; do { c = byte(); n += (c & 127) * m; m *= 128; } while (c & 128); return n; };
+    var vz = function () { var n = vu(); return n & 1 ? -(n + 1) / 2 : n / 2; };
+    if (byte() !== 1) throw new Error('version');
+    var fl = byte(), spec = null;
+    if (fl & 1) spec = { w: vu() / 2, h: vu() / 2, shape: vu() };
+    var n = vu(), S = [];
+    if (n > 5000) throw new Error('size');
+    for (var k = 0; k < n; k++) {
+      var t = byte(), c = vu(), p = [], x = 0, y = 0;
+      if (c > 100000) throw new Error('size');
+      for (var j = 0; j < c; j++) {
+        if (j) { x += vz(); y += vz(); } else { x = vu(); y = vu(); }
+        p.push([x - 200, y - 200]);
+      }
+      S.push({ t: t === 1 ? 'screen' : (t === 2 ? 'person' : 'pen'), p: p });
+    }
+    var end = i, hs = 0;
+    for (var e = 0; e < end; e++) hs = (hs * 31 + u8[e]) & 0xFFFF;
+    if (byte() !== 0xA5 || byte() !== (hs >> 8) || byte() !== (hs & 255) || i !== u8.length) throw new Error('check');
+    return { spec: spec, S: S };
+  };
+  // drawn exactly as on the website's sketch pad (1500 × 900), at twice the size for a crisp copy
+  var paint = function (x, s) {
+    if (s.t === 'pen') {
+      x.strokeStyle = '#0A0C0F'; x.lineWidth = 5; x.lineCap = 'round'; x.lineJoin = 'round';
+      x.beginPath();
+      s.p.forEach(function (q, i) { if (i) x.lineTo(q[0], q[1]); else x.moveTo(q[0], q[1]); });
+      if (s.p.length === 1) x.lineTo(s.p[0][0] + 0.1, s.p[0][1]);
+      x.stroke();
+    } else if (s.t === 'screen') {
+      var a = s.p[0], b = s.p[s.p.length - 1];
+      var X = Math.min(a[0], b[0]), Y = Math.min(a[1], b[1]), W = Math.max(6, Math.abs(b[0] - a[0])), H = Math.max(6, Math.abs(b[1] - a[1]));
+      var g = x.createLinearGradient(X, Y, X + W, Y + H);
+      g.addColorStop(0, '#2A1BA0'); g.addColorStop(0.3, '#7A22C4'); g.addColorStop(0.55, '#E0307E'); g.addColorStop(0.78, '#FF7A3D'); g.addColorStop(1, '#14B8C4');
+      x.fillStyle = g; x.fillRect(X, Y, W, H);
+      x.lineWidth = 4; x.strokeStyle = '#0A0C0F'; x.strokeRect(X, Y, W, H);
+    } else {
+      var q = s.p[0];
+      x.fillStyle = '#5E6873';
+      x.beginPath(); x.arc(q[0], q[1] - 62, 13, 0, Math.PI * 2); x.fill();
+      x.beginPath();
+      x.moveTo(q[0] - 19, q[1] - 44);
+      x.quadraticCurveTo(q[0], q[1] - 52, q[0] + 19, q[1] - 44);
+      x.lineTo(q[0] + 15, q[1] + 6); x.lineTo(q[0] - 15, q[1] + 6);
+      x.closePath(); x.fill();
+    }
+  };
+  var bytes;
+  try { bytes = ub64(code.slice(1)); } catch (e) { bad('The link looks cut short. Copy the whole link from the email and paste it into the address bar.'); return; }
+  (code.charAt(0) === 'z' ? unzip(bytes) : Promise.resolve(bytes)).then(function (u8) {
+    var d = parse(u8);
+    var cv = document.getElementById('cv'), x = cv.getContext('2d');
+    x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, cv.width, cv.height);
+    x.save(); x.scale(2, 2);
+    x.fillStyle = '#DCE1E6';
+    for (var gy = 25; gy < 900; gy += 50) for (var gx = 25; gx < 1500; gx += 50) { x.beginPath(); x.arc(gx, gy, 2.2, 0, Math.PI * 2); x.fill(); }
+    d.S.forEach(function (s) { paint(x, s); });
+    x.restore();
+    var c = { pen: 0, screen: 0, person: 0 };
+    d.S.forEach(function (s) { c[s.t]++; });
+    var pl = function (n, a, b) { return n + ' ' + (n === 1 ? a : b); };
+    var marks = [c.pen ? pl(c.pen, 'pen line', 'pen lines') : '', c.screen ? pl(c.screen, 'screen', 'screens') : '', c.person ? pl(c.person, 'person', 'people') : ''].filter(Boolean).join(', ');
+    var dd = ref.slice(3, 5), mm = ref.slice(5, 7), yy = ref.slice(7, 9);
+    var mon = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][Number(mm) - 1] || '';
+    document.getElementById('ref').textContent = 'Reference ' + ref + (mon ? ' · ' + Number(dd) + ' ' + mon + ' 20' + yy : '');
+    document.title = ref + ' sketch | Screensmith';
+    var meta = document.getElementById('meta');
+    var chip = function (k, v, dark) {
+      var el = document.createElement('span');
+      el.className = 'chip' + (dark ? ' dark' : '');
+      var a = document.createElement('span'); a.className = 'k mono'; a.textContent = k;
+      var b = document.createElement('b'); b.textContent = v;
+      el.appendChild(a); el.appendChild(b); meta.appendChild(el);
+    };
+    if (d.spec) chip('Screen attached', d.spec.w + ' × ' + d.spec.h + ' m ' + (SHAPES[d.spec.shape] || 'screen') + ', ' + Math.round(d.spec.w * 336) + ' × ' + Math.round(d.spec.h * 336) + ' px', true);
+    chip('Marks', marks || 'none');
+    cv.setAttribute('aria-label', 'The client’s sketch: ' + (marks || 'empty'));
+    document.getElementById('dl').onclick = function () {
+      var name = ref + '-sketch.png';
+      cv.toBlob(function (bl) {
+        if (!bl) return;
+        var u = URL.createObjectURL(bl), a = document.createElement('a');
+        a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+      }, 'image/png');
+    };
+    document.getElementById('pr').onclick = function () { window.print(); };
+  }).catch(function (e) {
+    bad(e && e.message === 'old' ? 'This browser is too old to open the sketch. Open the link in an up-to-date Chrome, Safari, Edge or Firefox.' : 'The link looks cut short. Copy the whole link from the email (it is long) and paste it into the address bar.');
+  });
+})();
+</script>
+</body>
+</html>
